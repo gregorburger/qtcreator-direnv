@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: nixbuild/nix-quick-install-action@v36
+        with:
+          # Keep the build dependencies, so that the cache step below saves them.
+          nix_conf: |
+            keep-env-derivations = true
+            keep-outputs = true
+
+      # Qt Creator and Qt come from the binary cache of nixpkgs. Saving the nix
+      # store avoids downloading them again in every run.
+      - name: Restore and save the nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', '**/*.nix') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 4G
+
+      # Builds the plugin against the Qt Creator of the locked nixpkgs and runs
+      # the unit tests.
+      - name: Build and test the plugin
+        run: nix build --print-build-logs .#plugin
+
+      - name: Wrap Qt Creator with the plugin
+        run: nix build --print-build-logs .#default

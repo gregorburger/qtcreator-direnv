@@ -1,7 +1,7 @@
 {
   description = "Qt Creator plugin that loads the direnv environment of the active project";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   outputs =
     { self, nixpkgs }:

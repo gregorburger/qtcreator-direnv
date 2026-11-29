@@ -1,0 +1,18 @@
+{
+    "Id" : "direnv",
+    "Name" : "Direnv",
+    "Version" : "${PROJECT_VERSION}",
+    "CompatVersion" : "${PROJECT_VERSION}",
+    "Vendor" : "Gregor Burger",
+    "VendorId" : "gregorburger",
+    "Copyright" : "(C) 2026 Gregor Burger",
+    "License" : "GPL-3.0-only WITH Qt-GPL-exception-1.0",
+    "Category" : "Utilities",
+    "Description" : "Loads the direnv environment of the active project into Qt Creator.",
+    "LongDescription" : [
+        "Runs \"direnv export json\" in the directory of the active project and applies the result to the environment that Qt Creator uses for builds, runs, CMake, clangd and other tools.",
+        "The environment is loaded again when a file that direnv watches changes."
+    ],
+    "Url" : "https://direnv.net",
+    ${IDE_PLUGIN_DEPENDENCIES}
+}
